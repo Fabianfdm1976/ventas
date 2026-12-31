@@ -402,7 +402,7 @@ function m3(b,m,t){
 }
 /* Dos apps, una sola base. Cada una guarda primero en su equipo (L) y luego empareja con el repositorio privado ventas-datos.
    L[i]={d:lo que hay aquí, b:lo último que se emparejó}. N: huella de lo que hay en GitHub. Lo que cambia en los dos lados se junta con m3. */
-const APP='tel',CAMPO=APP==='tel',VERS='3',KL='vt-'+APP+'-datos',KB='vt-'+APP+'-borrador',KR='vt-'+APP+'-nube',KT='vt-clave',db=null;
+const APP='tel',CAMPO=APP==='tel',VERS='4',KL='vt-'+APP+'-datos',KB='vt-'+APP+'-borrador',KR='vt-'+APP+'-nube',KT='vt-clave',db=null;
 const GH={u:'https://api.github.com/repos/fabianfdm1976/ventas-datos',n:'ventas-datos'};
 let L={},N={},okL=true;
 const lee=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}};
@@ -525,7 +525,7 @@ function pintaLista(){
  const L=$('lista');const n=listo?todas().length:0,ph=listo?todasT().filter(t=>!t.fal&&!t.hecho&&t.plan<=hoy()).length:0;if($('n-hoy'))pon($('n-hoy'),'Hoy<b>'+(ph||'')+'</b>'),pon($('n-cuentas'),'Clientes<b>'+(n||'')+'</b>');
  if(!listo){pon(L,nada('Cargando tus clientes…'));return}
   if(S.v==='con'){pon(L,vCon());return}
- if(!n&&!(S.v==='cuentas'&&S.s==='sub')){pon(L,'<div class="caja stack" style="max-width:620px"><h2>Empieza con tus clientes</h2><p>Con el nombre basta. La app te dice qué falta y te lleva paso a paso.</p><div class="row"><button class="main" data-v="cuentas" data-s="sub">Subir mi lista de Excel</button><button data-a="nueva">Agregar uno</button><button class="link" data-a="ej">Ver la app llena, con datos inventados</button></div></div>');return}
+ if(!n&&!(S.v==='cuentas'&&S.s==='sub')){pon(L,'<div class="caja stack" style="max-width:620px"><h2>Empieza con tus clientes</h2><p>Con el nombre basta. La app te dice qué falta y te lleva paso a paso.</p><div class="row"><button class="main" data-v="cuentas" data-s="sub">Subir mi lista de Excel</button><button data-a="nueva">Agregar uno</button></div></div>');return}
  pon(L,({hoy:vHoyT,cum:vCum,cuentas:vCli,tab:vTab,rep:vRep,con:vCon}[S.v]||vHoyT)());
 }
 const irA=t=>`data-id="${E(t.c.id)}" data-g="${t.k}"${t.foco?` data-foco="${E(t.foco)}"`:''}${t.vt?` data-vt="${E(t.vt)}"`:''}`;
@@ -1142,21 +1142,6 @@ function pinta(f){
 }
 const ir=o=>{Object.assign(S,{form:0,nota:'',cita:0,b:null,o:null,alto:0,err:'',vt:null,per:0,pres:0,ed:null,fal:0,jun:null,pq:null,pl:''},o);del=null;pinta(2)};
 
-function ejemplos(){let N_=1;
- const h=hoy(),d=n=>mas(h,n),hb=n=>habil(d(n)),mk=(n,t,e,p,x={})=>({id:'ej-'+uid(),ejemplo:1,creado:d(-30),nombre:n,tipo:t,especie:e,p:Object.fromEntries(['vol','precio','pago','prob','rap','pres','dec','sen','ruta'].map((q,i)=>[q,p[i]]).filter(z=>z[1]!=null)),...x});
- const con=(ini,r)=>({inicio:ini,con:PLAN.map(([n,t],i)=>({id:uid(),tipo:t,plan:habil(mas(ini,n)),...(i<r.length?{hecho:habil(mas(ini,n)),res:r[i]}:{})}))});
- const P=(id,pu,nom,x={})=>({id,pu,nom,...x}),e=(edo,mun,x={})=>({giro:'Granja propia',edo,mun,tel:'449 000 '+(1000+(N_++)),...x}),lle={granjas:'4',rec:'Martes y jueves, 9 a 12',bio:'72 horas sin pisar otra granja',via:'Directo al laboratorio',orig:'Me lo recomendaron'};
- const ga=[P('g1','med','Dr. Raúl Medina',{pue:'Director técnico',rol:'Decide',tel:'449 000 0001',cd:'14',cm:'1',ult:d(-3),gus:'Café',sn:{seg0:1,seg1:1,res0:1}}),P('g2','com','Laura Ríos',{pue:'Jefa de compras',rol:'Compra',tel:'449 000 0002',cd:'3',cm:'2',ult:d(-5),sn:{din0:1}})];
- const ch={tipo:'cerdo',ani:'24000',vende:'Cerdo en pie, rastro',va:'Peor',mort:'5 a 8%',alim:'7200',aut:'Director técnico',pago:'30 días',prob:[{id:'pr1',enf:'Tos en finalización',etapa:'Finalización',desde:'Octubre',usado:'Otro antibiótico',fue:'Regular',sigue:'Pierde peso a la venta',din:'180000',cz:{amb0:1,man0:1,tra1:1},raiz:'amb0'}],usa:[{id:'us1',prod:'Antibiótico de otra marca',precio:'980',prov:'Otro laboratorio',gasto:'420000',para:'pr1',falla:'Resultado',rz:{tra:1,cre:1}},{id:'us2',prod:'Desinfectante',precio:'300',prov:'Distribuidor',gasto:'90000',falla:'Precio'}]};
- const v3={gente:ga,g:ch,ok:{emp:d(-28),val:d(-28),gen:d(-26),cit:d(-20),cha:d(-12),ent:d(-11)}};
- return[
- mk('Granja Norte','nueva','Cerdos',[3,3,3,3,2,3,3,2,3],{e:e('Jalisco','Tepatitlán',lle),enc:[{id:'e1',f:hb(-20),q:'g1',j:'0seg',v:0,fin:'av',dio:'Un dato útil',nota:'Le fue mal una vez con otro laboratorio'},{id:'e2',f:hb(-12),q:'g1',j:'2seg',v:0,fin:'av'},{id:'e3',f:hb(-5),q:'g2',j:'3din',v:0,fin:'ig',nota:'Quiere el precio por escrito'}],...con(d(-30),['Contestó','No contestó','Me dio cita']),c1:{fecha:hb(-20),hecha:true,hf:hb(-20),con:{g1:true}},c2:{fecha:hb(-12),hecha:true,hf:hb(-12),motivo:'Ver mortalidad',con:{g1:true,g2:true}},c3:{fecha:hb(-5),hecha:true,hf:hb(-5),motivo:'Propuesta'},...v3,vta:[{id:'v1',prod:'Florfenicol',contra:'us1',para:'pr1',r_pre:'2',r_res:'1',ap:'80',ani:'2000',can:'14',mes:'1',mej:'40',prt:'En el agua, 5 días seguidos.\nToda la caseta 3.',presf:hb(-5),resp:'pru',don:'Caseta 3',pan:'2000',com:'Otra caseta o lote igual, sin tratar',qui:'Dr. Raúl Medina',mid:'Animales enfermos',hoy:'12',met:'6',ini:hb(-4),fin:hb(3),cpa:'tratamiento para 8,000 cerdos',cua:hb(8),tra:'1',inh:hb(-4)}]}),
- mk('Avícola Sur','nueva','Aves',[3,2,3,2,2,2,3,1,2],{e:e('Guanajuato','Irapuato'),...con(d(-12),['Contestó','No contestó','Me dio cita']),gente:[ga[0]],c1:{fecha:hb(2),hora:'10:00',area:true,con:{g1:true}}}),
- mk('Porcícola Centro','nueva','Cerdos',[2,3,2,2,2,1,2,2,3],{e:e('Aguascalientes','Calvillo'),gente:ga,...con(d(-6),['No contestó','Contestó'])}),
- mk('Integradora Este','nueva','Cerdos y aves',[null,null,2,2,null,2,1,0,2]),
- mk('Granja Valle','nueva','Aves',[1,1,2,2,2,1,1,1,3]),mk('Los Pinos','nueva','Cerdos',[2,1,2,1,1,0,1,1,2],{e:e('Michoacán','La Piedad')}),mk('San Judas','nueva','Aves',[3,3,0,3,2,2,2,3,2]),mk('La Loma','nueva','Aves',[2,2,2,2,1,1,1,1,2],{e:e('Guanajuato','Irapuato')}),
- mk('Granja Poniente','ampliar','Cerdos',[2,2,3,3,2,3,3,1,3],{enc:[{id:'e1',f:hb(-20),q:'g1',j:'3seg',v:0,fin:'av',dio:'Le resolví una duda'},{id:'e2',f:hb(-7),q:'g1',j:'5seg',v:0,fin:'av'}],e:e('Jalisco','Lagos de Moreno',lle),prodAct:'Tylvacom 625',resAct:'Bajó la tos',...con(d(-30),['Me dio cita']),c1:{fecha:hb(-29),hecha:true,hf:hb(-29),con:{g1:true}},c2:{fecha:hb(-25),hecha:true,hf:hb(-25),motivo:'Datos'},c3:{fecha:hb(-20),hecha:true,hf:hb(-20),motivo:'Propuesta'},...v3,vta:[{id:'v1',prod:'Florfenicol',contra:'us1',para:'pr1',r_nad:'2',ap:'60',cos:'52000',prt:'En alimento, 7 días.',presf:hb(-20),resp:'si'}],ped:[{id:'p1',prod:'Florfenicol',fecha:hb(-14),monto:'52000',vta:'v1',para:'pr1',acaba:d(5)}],seg:[{id:'s1',tipo:'Seguimiento',plan:hb(-7),hecho:hb(-7),res:'Va bien'},{id:'s2',tipo:'Seguimiento',plan:h}]})];
-}
 const foca=i=>requestAnimationFrame(()=>{const e=$(i);if(!e)return;e.scrollIntoView({block:'center'});if(e.matches('input,select,textarea,button,[tabindex]'))e.focus({preventScroll:true});e.classList.remove('foco');void e.offsetWidth;e.classList.add('foco')});
 const VT=(c,d)=>vtas(c).find(v=>v.id===(d.i||vta(c)?.id));
 document.addEventListener('click',ev=>{
@@ -1174,7 +1159,6 @@ document.addEventListener('click',ev=>{
  if(d.a==='casa')return S.t='',del=null,pinta(2);
  if(d.a==='volver')return ir({id:null,t:''});
  if(d.foco)return foca(d.foco);
- if(d.a==='ej'){for(const c of ejemplos())guardar(c);return ir({id:null,t:''})}
  if(d.a==='noej'){for(const c of todas().filter(c=>c.ejemplo))borrar(c.id);return ir({id:null,t:''})}
  if(d.a==='sub'){Object.assign(S,{s:d.r,fe:null,dd:null,mas:0,jun:null});return pinta(2)}if(d.a==='fec'){S.fe=d.r||null;S.dd=null;return pinta()}if(d.a==='dd'){S.dd=S.dd===d.r?null:d.r;pinta();if(S.dd&&innerWidth<900)foca('dd');return}
  if(d.a==='mas'||d.a==='mt'){S[d.a]=1;return pinta()}if(d.a==='jun'){S.jun=d.c;return pinta()}if(d.a==='junx')return juntaD(d.c,d.r);
