@@ -402,7 +402,7 @@ function m3(b,m,t){
 }
 /* Dos apps, una sola base. Cada una guarda primero en su equipo (L) y luego empareja con el repositorio privado ventas-datos.
    L[i]={d:lo que hay aquí, b:lo último que se emparejó}. N: huella de lo que hay en GitHub. Lo que cambia en los dos lados se junta con m3. */
-const APP='tel',CAMPO=APP==='tel',VERS='4',KL='vt-'+APP+'-datos',KB='vt-'+APP+'-borrador',KR='vt-'+APP+'-nube',KT='vt-clave',db=null;
+const APP='tel',CAMPO=APP==='tel',VERS='5',KL='vt-'+APP+'-datos',KB='vt-'+APP+'-borrador',KR='vt-'+APP+'-nube',KT='vt-clave',db=null;
 const GH={u:'https://api.github.com/repos/fabianfdm1976/ventas-datos',n:'ventas-datos'};
 let L={},N={},okL=true;
 const lee=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}};
@@ -1261,9 +1261,9 @@ function cierraDia(){const z=cierre();if(!z.toca)return;const f=z.pe.find(t=>!S.
  (y.dias??={})[z.h]={f:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),n:String(z.he.length),c:z.pe.map(t=>({id:uid(),q:t.t+', '+t.c.nombre,m:S.cau[llave(t)]}))};S.cau={};guardar(y);toast('Día cerrado')}
 
 let arr=false;
-function listoYa(){if(listo)return;listo=true;const b=lee(KB,null);if(b&&C[b.id]&&!eq(b.b,b.o)){Object.assign(S,{id:b.id,t:b.t,b:b.b,o:b.o,v:'cuentas',form:0,alto:1})}else try{const v=JSON.parse(sessionStorage.getItem('vt-vista')||'null');sessionStorage.removeItem('vt-vista');if(v&&(!v.id||C[v.id]))Object.assign(S,v)}catch{}chip();pinta(2)}
+function listoYa(){if(listo)return;listo=true;const b=lee(KB,null);if(b&&C[b.id]&&!eq(b.b,b.o)){Object.assign(S,{id:b.id,t:b.t,b:b.b,o:b.o,v:'cuentas',form:0,alto:1})}else try{const v=JSON.parse(sessionStorage.getItem('vt-vista')||'null');sessionStorage.removeItem('vt-vista');if(v&&(!v.id||C[v.id]))Object.assign(S,v)}catch{}chip();pinta(2);if(S.fin)pintaFin()}
 /* Versión nueva: entra sola cuando no estás a la mitad de algo */
-let nueva=0,toque=0;const entra=()=>{if(!nueva||sucio()||S.form||S.co||S.lis||S.ref||S.pl||Object.values(S.cau||{}).some(Boolean))return;try{sessionStorage.setItem('vt-vista',JSON.stringify({v:S.v,s:S.s||'',id:S.id,t:S.t,vt:S.vt||null}))}catch{}location.reload()};
+let nueva=0,toque=0;const entra=()=>{if(!nueva||sucio()||S.form||S.fin?.va||S.fin?.med||S.co||S.lis||S.ref||S.pl||Object.values(S.cau||{}).some(Boolean))return;try{sessionStorage.setItem('vt-vista',JSON.stringify({v:S.v,s:S.s||'',id:S.id,t:S.t,vt:S.vt||null,fin:S.fin||null}))}catch{}location.reload()};
 function boot(){
  L=lee(KL,{});N=lee(KR,{});N.s??={};arr=true;deL();
  if(Object.keys(L).length||!tokG())listoYa();else pinta();if(!tokG()&&!Object.keys(L).length)ir({v:'con',id:null,t:''});

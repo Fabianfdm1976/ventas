@@ -170,9 +170,17 @@ details.caja>summary{min-height:44px;font-weight:500;padding-top:2px}
 .jl{border-left:4px solid var(--pri);padding:2px 0 2px 12px;line-height:1.35}
 
 #est{background:none;border:0;color:inherit;font-weight:500;min-height:44px;padding:0 4px}#est:focus-visible{outline-color:#fff}header{padding-top:calc(10px + env(safe-area-inset-top))}nav{padding-bottom:env(safe-area-inset-bottom)}#pres{padding-top:calc(20px + env(safe-area-inset-top))}@media(max-width:899px){#app.det .hero{padding-top:calc(12px + env(safe-area-inset-top))}body{-webkit-tap-highlight-color:transparent}}@media(min-width:900px){#est{justify-self:start;padding:0 18px;margin-bottom:8px;font-size:14px}#est:hover{text-decoration:underline}nav{padding-bottom:0}}
+#cer{background:none;border:1px solid #8fb3b7;color:#fff;font-weight:600;min-height:42px;padding:0 10px}#cer:hover{background:#ffffff1a}
+@media(max-width:899px){header{flex-wrap:wrap}#cer{order:9;flex:1 0 100%}}
+@media(min-width:900px){#app{grid-template-rows:auto auto minmax(0,1fr) auto auto}#cuerpo{grid-row:1/6}#cer{grid-area:4/1;margin:0 14px 2px;font-size:14px}#est{grid-area:5/1}}
+#fin{position:fixed;inset:0;z-index:11;background:var(--pri);display:grid;place-items:center;overflow:auto;padding:24px 16px}
+.fin-c{background:var(--card);border-radius:8px;padding:28px 28px 24px;width:min(460px,100%);display:grid;gap:14px;justify-items:start}.fin-c h2{font-size:26px;line-height:1.15;outline:0}.fin-c p{font-size:16px;margin:0}.fin-c ul{margin:0;padding:0;list-style:none;font-size:16px;display:grid;gap:6px}
+.fin-c svg{width:60px;height:60px}.fin-c circle{fill:var(--ok)}.fin-c path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.fin-c dl{margin:0;width:100%;border-top:1px solid var(--rule)}.fin-c dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:16px}.fin-c dt{color:var(--mut)}.fin-c dd{margin:0;font-weight:700}
+.gir{width:34px;height:34px;border-radius:50%;border:4px solid var(--rule);border-top-color:var(--pri);animation:gir .9s linear infinite}@keyframes gir{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.gir{animation-duration:4s}}
 </style></head><body>
 <div id="app">
-<header><h1>Cuentas y citas</h1><button id="est" aria-live="polite" title="Conexión">Conectando…</button><button class="main" id="nueva">Nuevo<span class="solo-c"> cliente</span></button></header>
+<header><h1>Cuentas y citas</h1><button id="est" aria-live="polite" title="Conexión">Conectando…</button><button id="cer">Guardar y cerrar<span class="solo-c"> sesión</span></button><button class="main" id="nueva">Nuevo<span class="solo-c"> cliente</span></button></header>
 <nav aria-label="Secciones"><button id="n-tab" data-v="tab">Tablero</button><button id="n-hoy" data-v="hoy">Hoy</button><button id="n-cuentas" data-v="cuentas">Clientes</button><button id="n-cum" data-v="cum">Cumpleaños</button><button id="n-rep" data-v="rep">Reportes</button></nav>
 <div id="cuerpo"><main id="lista" aria-label="Lista"></main><section id="panel" aria-label="Cliente"></section></div>
 </div><div id="toast" role="status" hidden></div>
@@ -402,7 +410,7 @@ function m3(b,m,t){
 }
 /* Dos apps, una sola base. Cada una guarda primero en su equipo (L) y luego empareja con el repositorio privado ventas-datos.
    L[i]={d:lo que hay aquí, b:lo último que se emparejó}. N: huella de lo que hay en GitHub. Lo que cambia en los dos lados se junta con m3. */
-const APP='com',CAMPO=APP==='tel',VERS='4',KL='vt-'+APP+'-datos',KB='vt-'+APP+'-borrador',KR='vt-'+APP+'-nube',KT='vt-clave',db=null;
+const APP='com',CAMPO=APP==='tel',VERS='5',KL='vt-'+APP+'-datos',KB='vt-'+APP+'-borrador',KR='vt-'+APP+'-nube',KT='vt-clave',db=null;
 const GH={u:'https://api.github.com/repos/fabianfdm1976/ventas-datos',n:'ventas-datos'};
 let L={},N={},okL=true;
 const lee=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}};
@@ -1145,7 +1153,7 @@ const ir=o=>{Object.assign(S,{form:0,nota:'',cita:0,b:null,o:null,alto:0,err:'',
 const foca=i=>requestAnimationFrame(()=>{const e=$(i);if(!e)return;e.scrollIntoView({block:'center'});if(e.matches('input,select,textarea,button,[tabindex]'))e.focus({preventScroll:true});e.classList.remove('foco');void e.offsetWidth;e.classList.add('foco')});
 const VT=(c,d)=>vtas(c).find(v=>v.id===(d.i||vta(c)?.id));
 document.addEventListener('click',ev=>{
- const b=ev.target.closest('button,g[data-id]');if(!b)return;const d=b.dataset;
+ const b=ev.target.closest('button,g[data-id]');if(!b)return;const d=b.dataset;if(b.id==='cer')return cierra();if(d.fin)return botFin(d.fin);
  if(d.a==='act'){S.ed=null;return actualiza()}
  if(d.a==='desc'){for(const e of document.querySelectorAll('#panel [data-suc]'))delete e.dataset.suc;S.b=S.o=S.ed=null;S.alto=0;S.nota='';pone(KB,null);return pinta()}
  if(d.a==='pc'){S.pres=0;return pinta()}
@@ -1260,10 +1268,59 @@ function creaRef(){if(frena())return;const n=(S.ref||'').trim(),o=C[S.id];if(!n)
 function cierraDia(){const z=cierre();if(!z.toca)return;const f=z.pe.find(t=>!S.cau?.[llave(t)]);if(f)return toast('Falta decir por qué no hiciste: '+f.t);yo();const y=mig(C._yo),d=new Date();
  (y.dias??={})[z.h]={f:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),n:String(z.he.length),c:z.pe.map(t=>({id:uid(),q:t.t+', '+t.c.nombre,m:S.cau[llave(t)]}))};S.cau={};guardar(y);toast('Día cerrado')}
 
+/* Guardar y cerrar sesión: guarda lo abierto, espera a que todo suba y compara cliente por cliente contra lo que quedó en ventas-datos */
+let finN=0;
+async function distintos(){
+ const h=(await pide('GET','/git/ref/heads/'+(N.br||'main'))).object.sha,M=new Map(((await pide('GET','/git/trees/'+h+'?recursive=1')).tree||[]).map(x=>[(RUTA.exec(x.path)||[])[1],x.sha]).filter(x=>x[0]));let mal=0;
+ for(const i of Object.keys(L)){const d=canon(L[i].d),s=M.get(i);M.delete(i);if(!s){if(!d.borrada||L[i].b)mal++;continue}
+  if(await huella(JSON.stringify(d))===s)continue;let o=null;try{o=JSON.parse(de64((await pide('GET','/git/blobs/'+s)).content))}catch(e){if(e?.k)throw e}
+  if(!o||!eq(o,d))mal++}
+ return mal+M.size}
+function medias(){const m=[];
+ if(S.lis?.T)m.push('Abriste una lista de clientes y no la has subido.');
+ if(S.pl?.trim())m.push('Pegaste una lista de precios y no la has guardado.');
+ if($('k-n')&&S.nota?.trim())m.push('Escribiste una nota y no marcaste qué pasó.');
+ if($('ref-n')?.value.trim())m.push('Escribiste a quién te van a presentar y no lo agregaste.');
+ if(Object.values(S.cau||{}).some(Boolean)&&cierre().toca)m.push('Empezaste a cerrar tu día y no tocaste Cerrar el día.');
+ return m}
+async function cierra(sin){
+ if(S.fin?.va||!listo)return;
+ if(S.form&&$('fn-n')?.value.trim()){S.fin=null;pintaFin();return frena()}
+ const m=sin?[]:medias();if(m.length){S.fin={med:m};return pintaFin()}
+ if(sin)Object.assign(S,{lis:null,pl:'',nota:'',ref:'',cau:{}});
+ if(sucio()){actualiza();if(sucio()){S.fin=null;pintaFin();return pinta()}}
+ S.form=0;pinta();
+ if(!tokG()){S.fin={k:'sin'};return pintaFin()}
+ const z=++finN;S.fin={va:1};pintaFin();let k='',mal=1;
+ for(let v=0;v<6&&z===finN;v++){
+  gEsp=0;await gira();k=gE;
+  if(!k&&!faltan())try{mal=await distintos();if(!mal)break}catch(e){if(!e?.k)console.error(e);k=e?.k||'err'}
+  if(['red','clave','falta','permiso','publico'].includes(k))break;
+  await new Promise(r=>setTimeout(r,k==='espera'?4000:1500))}
+ if(z!==finN)return;
+ S.fin=!k&&!mal&&!faltan()?{ok:1,n:todas().length,h:Date.now()}:{k:k||'err',n:faltan()};pintaFin()}
+function pintaFin(){
+ const f=S.fin;let o=$('fin');$('app').inert=!!f;if(!f){o?.remove();return}
+ if(!o){o=document.createElement('div');o.id='fin';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','fin-t');document.body.append(o)}
+ const b=(a,t,c='')=>`<button class="${c}" data-fin="${a}">${t}</button>`,p=t=>`<p>${t}</p>`,mac=/Mac/.test(navigator.platform),app=matchMedia('(display-mode:standalone)').matches;
+ const aqui=!okL?'Esta computadora no dejó guardar. <b>No cierres la app</b> hasta que suba.':f.n?`Falta subir ${f.n} ${f.n===1?'cambio':'cambios'}. ${f.n===1?'Está guardado':'Están guardados'} en esta computadora y se ${f.n===1?'sube solo':'suben solos'} cuando abras la app con internet.`:'Lo de esta computadora sigue guardado aquí.';
+ const h=(t,c)=>`<div class="fin-c" ${f.va?'aria-busy="true"':''}>${f.ok?'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M19 33l9 9 18-20"/></svg>':f.va?'<i class="gir" aria-hidden="true"></i>':''}<h2 id="fin-t" tabindex="-1">${t}</h2>${c}</div>`;
+ o.className=f.ok?'ok':'';
+ o.innerHTML=f.va?h('Guardando y comprobando…',p('Espera a que termine para cerrar.')+`<div class="row">${b('no','Seguir trabajando','link')}</div>`)
+ :f.ok?h('Todo quedó guardado',p('Ya puedes cerrar la app. No se pierde nada.')+`<dl><div><dt>Clientes guardados</dt><dd>${f.n}</dd></div><div><dt>Cambios sin subir</dt><dd>0</dd></div><div><dt>Comprobado</dt><dd>${E(new Date(f.h).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))}</dd></div></dl>`+p(!app?'Cierra la ventana.':mac?'Ciérrala con <b>Comando + Q</b>.':'Ciérrala con la <b>X</b> de la ventana.')+`<div class="row">${b('no','Volver a entrar','main')}</div>`)
+ :f.med?h('Te falta terminar algo',`<ul>${f.med.map(t=>`<li>${t}</li>`).join('')}</ul><div class="row">${b('no','Regresar a terminarlo','main')}${b('sin','Cerrar sin guardar eso','link')}</div>`)
+ :f.k==='sin'?h('Esta computadora no está conectada',p('Lo que captures se queda solo aquí. Conéctala para que suba y llegue al teléfono.')+`<div class="row">${b('con','Conectar','main')}${b('no','Regresar','link')}</div>`)
+ :h('Todavía no está comprobado',p(f.k==='red'?'No hay internet.':E(dice(f.k)))+p(aqui)+`<div class="row">${b('otra','Intentar otra vez','main')}${['clave','falta','permiso','publico'].includes(f.k)?b('con','Cambiar la clave'):''}${b('no','Regresar','link')}</div>`);
+ $('fin-t').focus({preventScroll:true})}
+function botFin(a){
+ if(a==='sin'||a==='otra'){S.fin=null;return cierra(a==='sin')}
+ finN++;S.fin=null;pintaFin();if(a==='con'){ir({v:'con',id:null,t:''});S.cc=1;S.cla='';return pinta()}
+ gira();pinta();$('cer')?.focus({preventScroll:true})}
+addEventListener('online',()=>{if(S.fin?.k==='red'){S.fin=null;cierra()}});
 let arr=false;
-function listoYa(){if(listo)return;listo=true;const b=lee(KB,null);if(b&&C[b.id]&&!eq(b.b,b.o)){Object.assign(S,{id:b.id,t:b.t,b:b.b,o:b.o,v:'cuentas',form:0,alto:1})}else try{const v=JSON.parse(sessionStorage.getItem('vt-vista')||'null');sessionStorage.removeItem('vt-vista');if(v&&(!v.id||C[v.id]))Object.assign(S,v)}catch{}chip();pinta(2)}
+function listoYa(){if(listo)return;listo=true;const b=lee(KB,null);if(b&&C[b.id]&&!eq(b.b,b.o)){Object.assign(S,{id:b.id,t:b.t,b:b.b,o:b.o,v:'cuentas',form:0,alto:1})}else try{const v=JSON.parse(sessionStorage.getItem('vt-vista')||'null');sessionStorage.removeItem('vt-vista');if(v&&(!v.id||C[v.id]))Object.assign(S,v)}catch{}chip();pinta(2);if(S.fin)pintaFin()}
 /* Versión nueva: entra sola cuando no estás a la mitad de algo */
-let nueva=0,toque=0;const entra=()=>{if(!nueva||sucio()||S.form||S.co||S.lis||S.ref||S.pl||Object.values(S.cau||{}).some(Boolean))return;try{sessionStorage.setItem('vt-vista',JSON.stringify({v:S.v,s:S.s||'',id:S.id,t:S.t,vt:S.vt||null}))}catch{}location.reload()};
+let nueva=0,toque=0;const entra=()=>{if(!nueva||sucio()||S.form||S.fin?.va||S.fin?.med||S.co||S.lis||S.ref||S.pl||Object.values(S.cau||{}).some(Boolean))return;try{sessionStorage.setItem('vt-vista',JSON.stringify({v:S.v,s:S.s||'',id:S.id,t:S.t,vt:S.vt||null,fin:S.fin||null}))}catch{}location.reload()};
 function boot(){
  L=lee(KL,{});N=lee(KR,{});N.s??={};arr=true;deL();
  if(Object.keys(L).length||!tokG())listoYa();else pinta();if(!tokG()&&!Object.keys(L).length)ir({v:'con',id:null,t:''});
